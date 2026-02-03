@@ -3,9 +3,8 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { useState, useEffect, useRef } from 'react';
 
-export default function ParcelSidebar({ parcels = [], registerUpdateFunction, onParcelClick }) {
+export default function ParcelSidebar({ parcels = [], registerUpdateFunction, onParcelClick, highlightedParcel }) {
   const [visibleParcels, setVisibleParcels] = useState([]);
-  const [highlightedParcel, setHighlightedParcel] = useState(null);
   const [L, setL] = useState(null);
   const [mapSetupComplete, setMapSetupComplete] = useState(false);
   const mapInstanceRef = useRef(null);
@@ -97,13 +96,7 @@ export default function ParcelSidebar({ parcels = [], registerUpdateFunction, on
 
   // Handle parcel click in sidebar
   const handleParcelClick = (parcel) => {
-    setHighlightedParcel(parcel.id);
     onParcelClick(parcel);
-    
-    // Remove highlight after 3 seconds
-    setTimeout(() => {
-      setHighlightedParcel(null);
-    }, 3000);
   };
 
   // Manual refresh function for debugging
