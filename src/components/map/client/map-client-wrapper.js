@@ -9,7 +9,7 @@ const MapComponent = dynamic(() => import('@/components/map/map-component'), {
   loading: () => <div className="h-full w-full flex items-center justify-center bg-gray-100">Loading map...</div>
 });
 
-export default function MapClientWrapper({ parcels, onMapCreated, highlightedParcel, onParcelClick }) {
+export default function MapClientWrapper({ parcels, onMapCreated, highlightedParcel, onParcelClick, electricityVisible, onElectricityToggle, gasVisible, onGasToggle, wetlandsVisible, onWetlandsToggle }) {
   const [mapInstance, setMapInstance] = useState(null);
 
   const handleMapCreated = (map) => {
@@ -25,6 +25,12 @@ export default function MapClientWrapper({ parcels, onMapCreated, highlightedPar
       onMapCreated={handleMapCreated}
       highlightedParcel={highlightedParcel}
       onParcelClick={onParcelClick}
+      electricityVisible={electricityVisible}
+      onElectricityToggle={onElectricityToggle}
+      gasVisible={gasVisible}
+      onGasToggle={onGasToggle}
+      wetlandsVisible={wetlandsVisible}
+      onWetlandsToggle={onWetlandsToggle}
     />
   );
 }
